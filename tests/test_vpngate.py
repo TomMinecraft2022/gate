@@ -240,8 +240,8 @@ def test_build_nodes_text_caps_and_formats():
     text = vpngate.build_nodes_text(sample_data(), ["a.example.com:443"], cfg)
     lines = text.strip().splitlines()
     assert len(lines) == 2
-    assert lines[0].startswith("a.example.com:443#日本-机房-01$sstp://vpn:vpn@a.opengw.net:443")
-    assert lines[1].startswith("a.example.com:443#日本-住宅-01$sstp://vpn:vpn@c.opengw.net:443")
+    assert lines[0].startswith("a.example.com:443#日本-机房-01$sstp://vpn:vpn@c.opengw.net:443")
+    assert lines[1].startswith("a.example.com:443#日本-住宅-01$sstp://vpn:vpn@a.opengw.net:443")
 
 
 def test_build_nodes_text_sanitizes_remark_and_dedupes_links():
