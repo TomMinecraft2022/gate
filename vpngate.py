@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""VPN Gate SSTP 节点检测流水线（模板仓库）。
+"""VPN Gate SSTP 节点检测流水线。
 
 流程:
   1. 抓取 VPN Gate 原始节点（官方 API，失败回退 GitHub 镜像）
@@ -9,7 +9,7 @@
   5. 合并静态优选域名与优选 API 端点
   6. 生成 public/data.json + public/index.html + public/nodes.txt
 
-配置全部来自环境变量。模板仓库约定：用户只需在仓库里配置 Secret `DOMAIN`，
+配置全部来自环境变量。需在仓库里配置 Secret `DOMAIN`，
 工作流会拼出检测地址；本地运行时可以直接设置 CHECK_WORKER。
 """
 
