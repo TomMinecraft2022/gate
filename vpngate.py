@@ -348,6 +348,17 @@ def make_session(pool_size: int = 32, retries: int = 2) -> requests.Session:
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     session.headers.update({"User-Agent": "Mozilla/5.0 (compatible; gate-checker)"})
+
+    client_id = os.environ.get("CF_ACCESS_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("CF_ACCESS_CLIENT_SECRET", "").strip()
+    if client_id and client_secret:
+        session.headers.update(
+            {
+                "CF-Access-Client-Id": client_id,
+                "CF-Access-Client-Secret": client_secret,
+            }
+        )
+
     return session
 
 
