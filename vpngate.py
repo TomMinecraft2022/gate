@@ -358,7 +358,7 @@ def make_session(pool_size: int = 32, retries: int = 2) -> requests.Session:
                 "CF-Access-Client-Secret": client_secret,
             }
         )
-    
+
     return session
 
 
